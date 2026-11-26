@@ -1,7 +1,7 @@
 {
   "name": "dsh-novel-panel",
-  "description": "Novel Panel for the DeepSeek Harness (dsh): a 「故事」 tab in the right sidebar that keeps a novel's progress straight while an AI writes it. Bind a folder of chapters; every chapter that changes is analysed by a model of your choice into characters (persona, attributes, events), relationships (social and directional emotional layers, each with its history), timeline, milestones and foreshadowing, and the problems that need your decision. The writing model gets the story's current state every turn and tools to read a chapter's brief and record what you decide.",
-  "version": "0.1.0",
+  "description": "Novel Panel for the DeepSeek Harness (dsh), built for novels written purely by AI: a 「故事」 tab in the right sidebar that keeps the story's key information — characters, relationships, timeline, milestones, foreshadowing and the problems that need your decision — and hands it to the writing model every turn, with tools to read a chapter's brief and record what you decide. · 专为纯 AI 写小说设计：整理并持续提供小说的关键信息（人物、关系、时间线、主线节点、伏笔、要你拍板的问题），每一轮都交给写作 AI。",
+  "version": "0.1.1",
   "type": "module",
   "engines": {
     "node": "^22.19.0 || >=24.0.0"

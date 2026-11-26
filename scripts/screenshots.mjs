@@ -46,41 +46,50 @@ await new Promise(resolve => server.listen(PORT, '127.0.0.1', resolve))
 
 fs.mkdirSync(OUT, { recursive: true })
 const browser = await chromium.launch({ executablePath: CHROME, headless: true })
-const context = await browser.newContext({ viewport: { width: 460, height: 900 }, deviceScaleFactor: 2 })
+// 16:10 like the store's screenshot frame (the market shows them 220x150 with object-fit: cover).
+const context = await browser.newContext({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 1.5 })
 const page = await context.newPage()
 /** @type {string[]} */
 const errors = []
 page.on('pageerror', error => errors.push(String(error)))
 const wait = ms => page.waitForTimeout(ms)
-const open = async (query = '') => { await page.goto(`http://127.0.0.1:${PORT}/${query}`); await wait(900) }
+const open = async (query) => { await page.goto(`http://127.0.0.1:${PORT}/${query}`); await wait(900) }
 const tab = async (label) => { await page.click(`button:text-is("${label}")`); await wait(500) }
 const shot = async (name) => { await page.screenshot({ path: path.join(OUT, name) }) }
+const toChapter = async (n) => {
+  await page.evaluate((value) => {
+    const slider = document.querySelector('input[type="range"]')
+    if (slider === null) return
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set
+    setter?.call(slider, String(value))
+    slider.dispatchEvent(new Event('input', { bubbles: true }))
+    slider.dispatchEvent(new Event('change', { bubbles: true }))
+  }, n)
+  await wait(500)
+}
 
-await open()
-await shot('1-home.png')
-for (const [label, file] of [['人物', '2-people.png'], ['关系', '3-relations.png'], ['大纲', '4-outline.png'], ['时间线', '5-timeline.png'], ['里程碑', '6-milestones.png'], ['文风', '7-style.png'], ['问题', '8-issues.png']]) {
+// One scene per screenshot: the panel in the right sidebar, the fictional conversation beside it.
+await open('?scene=home'); await shot('1-overview.png')
+for (const [scene, label, file] of [['people', '人物', '2-people.png'], ['rel', '关系', '3-relations.png'], ['outline', '大纲', '4-outline.png'], ['mile', '里程碑', '5-milestones.png'], ['issue', '问题', '6-issues.png']]) {
+  await open(`?scene=${scene}`)
   await tab(label)
   await shot(file)
 }
-
-// Drag the chapter slider back to chapter 5: the whole panel follows.
-await tab('总览')
-await page.evaluate(() => {
-  const slider = document.querySelector('input[type="range"]')
-  if (slider === null) return
-  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set
-  setter?.call(slider, '5')
-  slider.dispatchEvent(new Event('input', { bubbles: true }))
-  slider.dispatchEvent(new Event('change', { bubbles: true }))
-})
-await wait(500)
+await open('?scene=chapter5')
+await toChapter(5)
 await tab('人物')
-await shot('9-people-at-chapter-5.png')
+await shot('7-people-at-chapter-5.png')
+await open('?state=unbound&scene=bind')
+await shot('8-bind.png')
 
-await open('?state=unbound')
-await shot('10-bind.png')
+// The storefront tile (square raster, shown ~96px): a book on the plugin's teal.
+const icon = await browser.newContext({ viewport: { width: 180, height: 180 }, deviceScaleFactor: 1 })
+const iconPage = await icon.newPage()
+await iconPage.setContent(`<body style="margin:0"><svg width="180" height="180" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="180" rx="40" fill="#1d6b78"/><g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M90 58c-14-10-34-12-50-8v68c16-4 36-2 50 8 14-10 34-12 50-8V50c-16-4-36-2-50 8z"/><path d="M90 58v68"/></g><circle cx="132" cy="44" r="9" fill="#ffd166"/></svg></body>`)
+fs.mkdirSync(path.join(ROOT, 'assets'), { recursive: true })
+await iconPage.screenshot({ path: path.join(ROOT, 'assets/icon-180.png'), omitBackground: true })
 
 await browser.close()
 server.close()
 if (errors.length > 0) console.log('page errors:', errors.slice(0, 3).join(' | '))
-console.log('screenshots written to docs/screenshots/')
+console.log('screenshots written to docs/screenshots/, icon to assets/icon-180.png')

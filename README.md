@@ -1,6 +1,8 @@
 # 故事面板（dsh-novel-panel）
 
-DeepSeek Harness（DSH）插件：在右侧栏加一个「故事」标签，把一部小说的进度理清楚。适合不自己写正文、只想故事逻辑的作者：你在中间的对话框里告诉 AI 下一章怎么写，AI 写完，面板自动更新。
+**专为纯 AI 写小说设计的 DeepSeek Harness（DSH）插件**：正文全部由 AI 来写，你只管说下一章写什么；插件负责把这部小说的**关键信息**——人物、关系、时间线、主线节点、伏笔、锁定的设定，以及哪里前后矛盾——持续整理出来，并在每一轮都交给写作 AI，让它写到第 50 章时还记得第 3 章的约定。
+
+右侧栏多一个「故事」标签，给你看同样的信息；中间的对话框里，AI 写完一章，面板自动更新。
 
 ## 它做什么
 
@@ -18,13 +20,13 @@ AI 分析出来的事实直接入库，标「AI」，可以在「问题」里抽
 
 ## 截图
 
-下面是示例数据（我虚构的一本悬疑小说《雾港的最后一班船》，不是真实作品）下的实际界面。右侧栏的「故事」标签，最上面的滑块可以把整个面板拨回到任意一章。
+下面是示例数据（我虚构的一本悬疑小说《雾港的最后一班船》，不是真实作品）下的实际界面：右侧栏是「故事」标签，左边是写作对话，写作 AI 拿到的就是面板里的这些信息。
 
-**总览**：故事到哪了、主要人物此刻在做什么、主线进度、没收的伏笔，以及要你拍板的问题。
+**总览**：故事到哪了、主要人物此刻在做什么、主线进度、没收的伏笔，以及要你拍板的问题。AI 写下一章前，用 `novel_context` 取到的就是这一份。
 
-![总览](docs/screenshots/1-home.png)
+![总览](docs/screenshots/1-overview.png)
 
-**人物**：人格设定（不随章节变）、属性（按章变化、可点开看历史）、事件记录。AI 写进去的条目带「AI」标记，你手写或锁定的不会被覆盖。
+**人物**：人格设定（不随章节变）、属性（按章变化，可点开看历史）、事件记录。AI 写进去的条目带「AI」标记，你手写或锁定的不会被覆盖。
 
 ![人物](docs/screenshots/2-people.png)
 
@@ -32,26 +34,27 @@ AI 分析出来的事实直接入库，标「AI」，可以在「问题」里抽
 
 ![关系](docs/screenshots/3-relations.png)
 
-**大纲**：计划对实际，写偏了的章节会标出来。
+**大纲**：计划对实际，写偏了的章节会标出来，改大纲时 AI 用 `novel_record` 记下并上锁。
 
 ![大纲](docs/screenshots/4-outline.png)
 
-**时间线 / 里程碑 / 文风 / 问题**
+**里程碑与伏笔**：主线节点哪些写到了、下一个是什么。
 
-![时间线](docs/screenshots/5-timeline.png)
-![里程碑](docs/screenshots/6-milestones.png)
-![文风](docs/screenshots/7-style.png)
-![问题](docs/screenshots/8-issues.png)
+![里程碑](docs/screenshots/5-milestones.png)
+
+**问题**：只有和锁定规则、前文或时间矛盾的才进来等你拍板；点「放进对话框」会生成一段指令草稿，填进输入框。
+
+![问题](docs/screenshots/6-issues.png)
 
 **拨回到第 5 章**：整个面板（人物当时的状态、关系、伏笔）都回到那一章的样子。
 
-![第 5 章的人物](docs/screenshots/9-people-at-chapter-5.png)
+![第 5 章的人物](docs/screenshots/7-people-at-chapter-5.png)
 
-**绑定一本书**：工作区里找到像小说的文件夹时，列出章节目录、大纲、文风规范和设定文件，让你确认后绑定。
+**绑定一本书**：工作区里找到像小说的文件夹时，列出章节目录、大纲、文风规范和设定文件，让你确认后绑定；也可以在对话里说「绑定这本书」。
 
-![绑定](docs/screenshots/10-bind.png)
+![绑定](docs/screenshots/8-bind.png)
 
-（截图由 `python3 test/demo/make-state.py && node scripts/screenshots.mjs` 用虚构数据重新生成。）
+（截图是 16:10 的 PNG，由 `python3 test/demo/make-state.py && node scripts/screenshots.mjs` 用虚构数据重新生成；插件商店读取仓库根目录的 `screenshots.json`，图标是 `assets/icon-180.png`。）
 
 ## 文件
 

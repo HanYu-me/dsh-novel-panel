@@ -8,6 +8,7 @@ import { ensureStyles } from '../../src/client/styles'
 import state from './state.json'
 import unbound from './unbound.json'
 import browse from './browse.json'
+import { SCENES } from './scenes'
 
 const ok = (value: unknown): Response =>
   new Response(JSON.stringify({ ok: true, value }), { headers: { 'content-type': 'application/json' } })
@@ -34,4 +35,30 @@ window.fetch = ((input: RequestInfo | URL, init?: RequestInit) => {
 }) as typeof fetch
 
 ensureStyles()
-createRoot(document.getElementById('root')!).render(<Panel sessionId="demo-session" />)
+
+/** The conversation column next to the panel: a stand-in for the dsh chat, with the fictional exchange of this scene. */
+function Chat({ scene }: { scene: string }) {
+  const data = SCENES[scene] ?? SCENES['home']!
+  return (
+    <div className="demo-chat">
+      <div className="demo-chat-head">{data.title}</div>
+      <div className="demo-chat-body">
+        {data.user !== '' ? <div className="demo-user">{data.user}</div> : null}
+        {data.chips.map((chip) => (
+          <div key={chip.tool} className="demo-chip"><code>{chip.tool}</code><span>{chip.text}</span></div>
+        ))}
+        {data.reply.map((paragraph) => <p key={paragraph} className="demo-reply">{paragraph}</p>)}
+      </div>
+      <div className="demo-composer">
+        <div className={`demo-input${data.draft !== undefined ? ' has-draft' : ''}`}>{data.draft ?? '给雾港的最后一班船写下一章……'}</div>
+      </div>
+    </div>
+  )
+}
+
+createRoot(document.getElementById('root')!).render(
+  <div className="demo-app">
+    <Chat scene={params.get('scene') ?? 'home'} />
+    <aside className="demo-side"><Panel sessionId="demo-session" /></aside>
+  </div>,
+)

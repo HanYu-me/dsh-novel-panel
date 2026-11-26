@@ -6,13 +6,24 @@
 <link rel="stylesheet" href="dsh-theme.css" />
 <style>
   html, body { margin: 0; height: 100%; background: var(--dsw-alias-bg-base, #151517); color: var(--dsw-alias-label-primary, #f5f6f7); font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
-  #side { width: 460px; height: 100vh; box-sizing: border-box; border-left: 1px solid var(--dsw-alias-border-l1, rgba(255,255,255,.1)); background: var(--dsw-alias-bg-base, #151517); display: flex; }
-  #root { flex: 1; min-width: 0; display: flex; }
-  #root > * { flex: 1; min-width: 0; width: 100%; }
+  #root { height: 100vh; display: flex; }
+  .demo-app { flex: 1; display: flex; min-width: 0; }
+  .demo-side { width: 460px; flex: none; height: 100vh; box-sizing: border-box; border-left: 1px solid var(--dsw-alias-border-l1, rgba(255,255,255,.1)); display: flex; }
+  .demo-side > * { flex: 1; min-width: 0; width: 100%; }
+  .demo-chat { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .demo-chat-head { padding: 18px 28px; font-weight: 600; border-bottom: 1px solid var(--dsw-alias-border-l1, rgba(255,255,255,.1)); color: var(--dsw-alias-label-secondary, #b8bcc4); }
+  .demo-chat-body { flex: 1; padding: 36px 56px; display: flex; flex-direction: column; gap: 16px; max-width: 860px; width: 100%; box-sizing: border-box; margin: 0 auto; }
+  .demo-user { align-self: flex-end; max-width: 80%; padding: 12px 16px; border-radius: 14px; background: var(--dsw-alias-bg-layer-2, #2a2c31); line-height: 1.7; font-size: 15px; }
+  .demo-chip { display: flex; gap: 10px; align-items: baseline; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--dsw-alias-border-l2, rgba(255,255,255,.14)); font-size: 13px; color: var(--dsw-alias-label-secondary, #b8bcc4); line-height: 1.6; }
+  .demo-chip code { flex: none; padding: 1px 7px; border-radius: 6px; background: var(--dsw-alias-bg-layer-2, #2a2c31); color: var(--dsw-alias-label-primary, #f5f6f7); font-size: 12px; }
+  .demo-reply { margin: 0; line-height: 1.85; font-size: 15px; }
+  .demo-composer { padding: 0 56px 28px; max-width: 860px; width: 100%; box-sizing: border-box; margin: 0 auto; }
+  .demo-input { padding: 16px 18px; border-radius: 14px; border: 1px solid var(--dsw-alias-border-l2, rgba(255,255,255,.14)); background: var(--dsw-alias-bg-layer-1, #1f2024); color: var(--dsw-alias-label-tertiary, #8a8f98); font-size: 15px; min-height: 72px; line-height: 1.7; }
+  .demo-input.has-draft { color: var(--dsw-alias-label-primary, #f5f6f7); }
 </style>
 </head>
 <body data-ds-dark-theme>
-<div id="side"><div id="root"></div></div>
+<div id="root"></div>
 <script src="bundle.js"></script>
 </body>
 </html>
