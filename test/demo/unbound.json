@@ -1,0 +1,45 @@
+{
+ "kind": "unbound",
+ "cwd": "~/小说",
+ "candidates": [
+  {
+   "root": "~/小说/雾港的最后一班船",
+   "title": "雾港的最后一班船",
+   "chapterDir": "正文",
+   "chapterCount": 12,
+   "sample": [
+    "第01章-雾起.md",
+    "第02章-失踪者名单.md",
+    "第03章-旧船票.md"
+   ],
+   "outlineFile": "大纲.md",
+   "styleFile": "文风规范.md",
+   "settingFiles": [
+    "设定-人物.md",
+    "设定-雾港地图.md"
+   ],
+   "ignore": [
+    "草稿",
+    "废稿"
+   ]
+  }
+ ],
+ "books": [
+  {
+   "root": "~/小说/云上的邮差",
+   "title": "云上的邮差",
+   "genre": "奇幻 · 治愈",
+   "chapters": 8,
+   "words": 41200,
+   "analyzed": 8
+  },
+  {
+   "root": "~/小说/第四纪元的春天",
+   "title": "第四纪元的春天",
+   "genre": "科幻",
+   "chapters": 21,
+   "words": 132500,
+   "analyzed": 21
+  }
+ ]
+}

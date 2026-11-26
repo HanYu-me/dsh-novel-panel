@@ -1,0 +1,4 @@
+node_modules
+lib/*.map
+test/demo/bundle.js
+*.log

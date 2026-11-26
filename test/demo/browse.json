@@ -1,0 +1,33 @@
+{
+ "path": "~/小说",
+ "parent": "~",
+ "home": "~",
+ "chapterCount": 0,
+ "isBook": false,
+ "folders": [
+  {
+   "name": "雾港的最后一班船",
+   "path": "~/小说/雾港的最后一班船",
+   "chapterCount": 0,
+   "isBook": false
+  },
+  {
+   "name": "云上的邮差",
+   "path": "~/小说/云上的邮差",
+   "chapterCount": 8,
+   "isBook": true
+  },
+  {
+   "name": "第四纪元的春天",
+   "path": "~/小说/第四纪元的春天",
+   "chapterCount": 21,
+   "isBook": true
+  },
+  {
+   "name": "短篇练笔",
+   "path": "~/小说/短篇练笔",
+   "chapterCount": 3,
+   "isBook": false
+  }
+ ]
+}
