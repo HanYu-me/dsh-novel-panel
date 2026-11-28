@@ -150,7 +150,7 @@ export function Panel({ sessionId }: { sessionId?: string }) {
     } catch {
       // Clipboard may be unavailable.
     }
-    showToast('先点一下输入框旁的「故事」按钮，再试一次')
+    showToast('没找到这个对话的输入框，切到对话页面再试一次')
   }
 
   const runEdit = async (req: EditRequest, successToast?: string): Promise<boolean> => {

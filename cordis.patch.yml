@@ -3,7 +3,7 @@
 # analyses changed chapters through the llm service, keeps the story data in
 # <book>/_设定/, gives the writing model the story's state and four tools, and
 # serves /novel-panel/*; the browser half (lib/client.js) adds the right-sidebar
-# 「故事」 tab and a small button beside the composer.
+# 「故事」 tab and an invisible composer bridge (no button in the input box).
 - insert:
     - id: novel-panel
       name: dsh-novel-panel

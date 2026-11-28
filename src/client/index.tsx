@@ -1,13 +1,13 @@
 /**
  * Browser half of the Novel Panel plugin:
  * - Right-sidebar tab 「故事」 (`novel-panel`)
- * - Book button in `conversation.input.right` to register the composer and open the tab.
+ * - An invisible entry in `conversation.input.right` that only registers the composer, so the panel can fill the input box.
  * @module dsh-novel-panel/client
  */
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
+import { ComposerBridge } from './ComposerBridge'
 import { BookIcon } from './icons'
 import { Panel } from './Panel'
-import { pane, StoryButton } from './StoryButton'
 import { ensureStyles } from './styles'
 
 export const TAB_KIND = 'novel-panel'
@@ -22,10 +22,6 @@ interface SlotsFace {
 
 interface TabsFace {
   register(definition: Record<string, unknown>): () => void
-}
-
-interface RightFace {
-  openTab?(kind: string, options?: { revealIfOpened?: boolean }): void
 }
 
 function report(step: string, error: unknown): () => void {
@@ -45,18 +41,10 @@ export function apply(ctx: ClientContext): void {
     report('stylesheet', error)
   }
 
-  ctx.inject(['slots', 'sidebarRightTabs', 'sidebarRight'], (inner: ClientContext) => {
+  ctx.inject(['slots', 'sidebarRightTabs'], (inner: ClientContext) => {
     const slots = (inner as unknown as { slots?: SlotsFace }).slots
     const tabs = inner.get('sidebarRightTabs' as never) as unknown as TabsFace | undefined
-    const right = inner.get('sidebarRight' as never) as unknown as RightFace | undefined
     if (slots === undefined || tabs === undefined) return
-    pane.open = () => {
-      try {
-        right?.openTab?.(TAB_KIND, { revealIfOpened: true })
-      } catch (error) {
-        report('open the tab', error)
-      }
-    }
     inner.effect(() => {
       let disposeType: (() => void) | undefined
       let disposeBody: (() => void) | undefined
@@ -89,7 +77,6 @@ export function apply(ctx: ClientContext): void {
         return report('right sidebar tab', error)
       }
       return () => {
-        pane.open = () => {}
         try {
           disposeBody?.()
         } finally {
@@ -116,17 +103,17 @@ export function apply(ctx: ClientContext): void {
               }) => {
                 const sessionId = props.boundSessionId ?? props.sessionId
                 return sessionId !== undefined && sessionId !== '' ? (
-                  <StoryButton key={sessionId} sessionId={sessionId} inputActions={props.inputActions} useInput={props.useInput} />
+                  <ComposerBridge key={sessionId} sessionId={sessionId} inputActions={props.inputActions} useInput={props.useInput} />
                 ) : null
               },
             )
           } catch (error) {
-            return report('composer button registration', error)
+            return report('composer bridge registration', error)
           }
         }) as () => void
       } catch (error) {
-        return report('composer button', error)
+        return report('composer bridge', error)
       }
-    }, 'dsh-novel-panel: composer button')
+    }, 'dsh-novel-panel: composer bridge')
   })
 }

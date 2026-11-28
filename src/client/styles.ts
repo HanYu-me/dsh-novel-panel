@@ -350,14 +350,6 @@ export const CSS = `
   flex: none; border-top: 1px solid var(--np-line); padding: 9px 14px; display: flex; gap: 8px; background: var(--np-surface-2);
 }
 
-/* Composer button beside input */
-.np-composer-btn {
-  position: relative; display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0;
-  border-radius: 8px; background: transparent; color: var(--dsw-alias-label-tertiary, #7b8191); cursor: pointer;
-}
-.np-composer-btn:hover { background: var(--dsw-alias-interactive-bg-hover, rgba(17, 24, 39, 0.05)); color: var(--dsw-alias-label-primary, #1a1d24); }
-.np-composer-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px color-mix(in srgb, #1b6a73 45%, transparent); }
-
 @keyframes np-pulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .np-root * { animation: none !important; transition: none !important; } }
 `

@@ -35,7 +35,6 @@ export async function call<T>(path: string, body?: unknown): Promise<T> {
 
 export const api = {
   state: (session: string) => call<PanelState>(`/state?session=${encodeURIComponent(session)}`),
-  probe: (session: string) => call<{ book: boolean; novel: boolean }>(`/probe?session=${encodeURIComponent(session)}`),
   books: () => call<BookSummary[]>('/books'),
   browse: (path?: string) =>
     call<FolderListing>(path !== undefined && path !== '' ? `/browse?path=${encodeURIComponent(path)}` : '/browse'),
